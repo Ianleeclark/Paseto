@@ -63,25 +63,23 @@ defmodule Paseto do
 
   @spec _parse_token(String.t(), String.t(), String.t(), String.t(), String.t() | tuple()) ::
           {:ok, String.t()} | {:error, String.t()}
-  defp _parse_token(version, purpose, payload, key, footer) do
+  defp _parse_token(version, purpose, payload, pk, footer) do
     case String.downcase(version) do
       "v1" ->
         case purpose do
           "local" ->
-            V1.decrypt(payload, key, footer)
+            V1.decrypt(payload, pk, footer)
 
           "public" ->
-            {pk, _sk} = key
             V1.verify(payload, pk, footer)
         end
 
       "v2" ->
         case purpose do
           "local" ->
-            V2.decrypt(payload, key, footer)
+            V2.decrypt(payload, pk, footer)
 
           "public" ->
-            {pk, _sk} = key
             V2.verify(payload, pk, footer)
         end
     end
