@@ -133,7 +133,7 @@ defmodule Paseto do
     version = String.upcase(version)
 
     try do
-      {:ok, String.to_existing_atom("Elixir.#{version}")}
+      {:ok, String.to_existing_atom("Elixir.Paseto.#{version}")}
     rescue RuntimeError ->
       {:error, "Invalid version selected. Only v1 & v2 supported."}
     end
