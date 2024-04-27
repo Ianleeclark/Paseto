@@ -119,13 +119,13 @@ defmodule Paseto do
 
   defp _generate_token(version, "public", payload, sk, footer) do
     with {:ok, version_mod} <- version_module(version) do
-      apply(version_mod, :sign, [payload, sk, footer])
+      version_mod.sign(payload, sk, footer)
     end
   end
 
   defp _generate_token(version, "local", payload, sk, footer) do
     with {:ok, version_mod} <- version_module(version) do
-      apply(version_mod, :encrypt, [payload, sk, footer])
+      version_mod.encrypt(payload, sk, footer)
     end
   end
 
