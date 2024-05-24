@@ -2,7 +2,7 @@ version: 2
 jobs:
   build:
     docker:
-      - image: grappigpanda/elixir-libsodium:1.13_otp24
+      - image: cimg/elixir:1.13.4-erlang-24.3
         environment:
           MIX_ENV: test
 
@@ -19,6 +19,7 @@ jobs:
             - v1-build-cache-{{ .Branch }}
             - v1-build-cache
 
+      - run: mix local.hex --force
       - run: mix do deps.get --only test, compile
       - run: mix test
       - run: mix credo
